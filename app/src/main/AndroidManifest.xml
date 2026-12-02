@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://android.com">
 
     <application
         android:allowBackup="true"
@@ -18,20 +18,14 @@
         </activity>
 
         <meta-data
-            android:name="FCLNativePlugin"
+            android:name="FCLDriverPlugin"
             android:value="true" />
         <meta-data
             android:name="des"
             android:value="${des}" />
         <meta-data
-            android:name="environment"
-            android:value="${environment}" />
-        <meta-data
-            android:name="minMCVer"
-            android:value="${minMCVer}" />
-        <meta-data
-            android:name="maxMCVer"
-            android:value="${maxMCVer}" />
+            android:name="driver"
+            android:value="libvulkan_radeon.so" />
 
     </application>
 
