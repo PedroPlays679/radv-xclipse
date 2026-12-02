@@ -41,13 +41,14 @@ android {
             // Nome que vai aparecer dentro do ZalithLauncher2
             manifestPlaceholders["des"] = "Mesa RADV Xclipse (Vulkan)"
 
-            // Variável de ambiente para o LWJGL/Zalith carregar o driver
+            // Variável de ambiente para o Zalith carregar o driver Vulkan
             manifestPlaceholders["environment"] = mutableMapOf<String, String>().apply {
-                put("vulkan.driver", "libvulkan_radeon.so")
+                put("DRIVER_PATH", "libvulkan_radeon.so")
+                put("MESA_VK_WSI_PRESENT_MODE", "immediate")
             }.run {
                 buildList {
                     this@run.forEach { (key, value) ->
-                        add("-D$key=$value")
+                        add("$key=$value")
                     }
                 }.joinToString(" ")
             }
