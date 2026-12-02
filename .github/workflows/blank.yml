@@ -13,8 +13,33 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Write Manifest
-        run: echo "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPG1hbmlmZXN0IHhtbG5zOmFuZHJvaWQ9Imh0dHA6Ly9zY2hlbWFzLmFuZHJvaWQuY29tL2Fway9yZXMvYW5kcm9pZCI+CiAgICA8YXBwbGljYXRpb24gYW5kcm9pZDphbGxvd0JhY2t1cD0idHJ1ZSIgYW5kcm9pZDpleHRyYWN0TmF0aXZlTGlicz0idHJ1ZSIgYW5kcm9pZDppY29uPSJAZHJhd2FibGUvaW1nX2FwcCIgYW5kcm9pZDpsYWJlbD0iQHN0cmluZy9hcHBfbmFtZSIgYW5kcm9pZDpzdXBwb3J0c1J0bD0idHJ1ZSI+CiAgICAgICAgPGFjdGl2aXR5IGFuZHJvaWQ6bmFtZT0iLk1haW5BY3Rpdml0eSIgYW5kcm9pZDpleHBvcnRlZD0idHJ1ZSI+CiAgICAgICAgICAgIDxpbnRlbnQtZmlsdGVyPgogICAgICAgICAgICAgICAgPGFjdGlvbiBhbmRyb2lkOm5hbWU9ImFuZHJvaWQuaW50ZW50LmFjdGlvbi5NQUlOIiAvPgogICAgICAgICAgICAgICAgPGNhdGVnb3J5IGFuZHJvaWQ6bmFtZT0iYW5kcm9pZC5pbnRlbnQuY2F0ZWdvcnkuTEFVTkNIRVIiIC8+CiAgICAgICAgICAgIDwvaW50ZW50LWZpbHRlcj4KICAgICAgICA8L2FjdGl2aXR5PgogICAgICAgIDxtZXRhLWRhdGEgYW5kcm9pZDpuYW1lPSJGQ0xEcml2ZXJQbHVnaW4iIGFuZHJvaWQ6dmFsdWU9InRydWUiIC8+CiAgICAgICAgPG1ldGEtZGF0YSBhbmRyb2lkOm5hbWU9ImRlcyIgYW5kcm9pZDp2YWx1ZT0iJHtkZXN9IiAvPgogICAgICAgIDxtZXRhLWRhdGEgYW5kcm9pZDpuYW1lPSJkcml2ZXIiIGFuZHJvaWQ6dmFsdWU9ImxpYnZ1bGthbl9yYWRlb24uc28iIC8+CiAgICA8L2FwcGxpY2F0aW9uPgo8L21hbmlmZXN0Pgo=" | base64 -d > app/src/main/AndroidManifest.xml
+      - name: Write Official Driver Manifest
+        run: |
+          python3 -c '
+          xml = """<?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://android.com">
+              <application
+                  android:allowBackup="true"
+                  android:extractNativeLibs="true"
+                  android:icon="@drawable/img_app"
+                  android:label="@string/app_name"
+                  android:supportsRtl="true">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+                  <meta-data android:name="fclPlugin" android:value="true" />
+                  <meta-data android:name="driver" android:value="Mesa RADV Xclipse" />
+                  <meta-data android:name="driver_lib" android:value="libvulkan_radeon.so" />
+                  <meta-data android:name="driver_gpu" android:value="any" />
+              </application>
+          </manifest>"""
+          open("app/src/main/AndroidManifest.xml", "w").write(xml)
+          '
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build Debug APK
