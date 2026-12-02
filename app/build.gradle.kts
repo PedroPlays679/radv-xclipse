@@ -41,17 +41,8 @@ android {
             // Nome que vai aparecer dentro do ZalithLauncher2
             manifestPlaceholders["des"] = "Mesa RADV Xclipse (Vulkan)"
 
-            // Variável de ambiente para o Zalith carregar o driver Vulkan
-            manifestPlaceholders["environment"] = mutableMapOf<String, String>().apply {
-                put("DRIVER_PATH", "libvulkan_radeon.so")
-                put("MESA_VK_WSI_PRESENT_MODE", "immediate")
-            }.run {
-                buildList {
-                    this@run.forEach { (key, value) ->
-                        add("$key=$value")
-                    }
-                }.joinToString(" ")
-            }
+            // Passa o driver RADV diretamente para o LWJGL via propriedade JVM (-D)
+            manifestPlaceholders["environment"] = "-Dorg.lwjgl.vulkan.libname=libvulkan_radeon.so"
 
             // Deixar vazio libera para todas as versões do Minecraft (incluindo 26.3+)
             manifestPlaceholders["minMCVer"] = ""
