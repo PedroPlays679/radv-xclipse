@@ -17,8 +17,10 @@ jobs:
         run: chmod +x gradlew
       - name: Build Debug APK
         run: ./gradlew assembleDebug
+      - name: Rename APK
+        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Mesa-RADV-Xclipse.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Mesa-RADV-Xclipse-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: Mesa-RADV-Xclipse
+          path: app/build/outputs/apk/debug/Mesa-RADV-Xclipse.apk
