@@ -27,23 +27,23 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("releaseBuild")
+        }
+        debug {
+            signingConfig = signingConfigs.getByName("releaseBuild")
         }
         configureEach {
-            //应用名
-            //app name
-            resValue("string","app_name","XXX Plugin")
-            //包名后缀
-            //package name Suffix
-            applicationIdSuffix = ".xxx"
+            // Nome do aplicativo no Android
+            resValue("string", "app_name", "Mesa RADV Xclipse")
+            // Sufixo único para não dar conflito com outros plugins
+            applicationIdSuffix = ".radvxclipse"
 
-            //插件包在启动器内显示的名称
-            //Plugin package display name within the launcher
-            manifestPlaceholders["des"] = ""
+            // Nome que vai aparecer dentro do ZalithLauncher2
+            manifestPlaceholders["des"] = "Mesa RADV Xclipse (Vulkan)"
 
-            //JVM环境参数配置
-            //JVM environment parameter configuration
-            manifestPlaceholders["environment"] = mutableMapOf<String,String>().apply {
-//                put("example.plugin", "example")
+            // Variável de ambiente para o LWJGL/Zalith carregar o driver
+            manifestPlaceholders["environment"] = mutableMapOf<String, String>().apply {
+                put("vulkan.driver", "libvulkan_radeon.so")
             }.run {
                 buildList {
                     this@run.forEach { (key, value) ->
@@ -52,11 +52,8 @@ android {
                 }.joinToString(" ")
             }
 
-            //最小支持的MC版本
-            //The minimum supported MC version
+            // Deixar vazio libera para todas as versões do Minecraft (incluindo 26.3+)
             manifestPlaceholders["minMCVer"] = ""
-            //最大支持的MC版本
-            //The maximum supported MC version
             manifestPlaceholders["maxMCVer"] = ""
         }
     }
