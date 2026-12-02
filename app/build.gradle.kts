@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.commonlauncher.nativeplugin"
+        applicationId = "com.commonlauncher.driverplugin"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -33,20 +33,9 @@ android {
             signingConfig = signingConfigs.getByName("releaseBuild")
         }
         configureEach {
-            // Nome do aplicativo no Android
             resValue("string", "app_name", "Mesa RADV Xclipse")
-            // Sufixo único para não dar conflito com outros plugins
             applicationIdSuffix = ".radvxclipse"
-
-            // Nome que vai aparecer dentro do ZalithLauncher2
             manifestPlaceholders["des"] = "Mesa RADV Xclipse (Vulkan)"
-
-            // Passa o driver RADV diretamente para o LWJGL via propriedade JVM (-D)
-            manifestPlaceholders["environment"] = "-Dorg.lwjgl.vulkan.libname=libvulkan_radeon.so"
-
-            // Deixar vazio libera para todas as versões do Minecraft (incluindo 26.3+)
-            manifestPlaceholders["minMCVer"] = ""
-            manifestPlaceholders["maxMCVer"] = ""
         }
     }
     compileOptions {
